@@ -21,7 +21,7 @@ app.post('/api/upload', async (req, res) => {
     const snapshot = await db.collection('HelpRequests').where('deviceId', '==', deviceId).get();
     
     // If the pole has been pressed 2 or more times already, flag it as a priority hotspot!
-    const isPriority = snapshot.size >= 2; 
+    const isPriority = snapshot.size >= 3; 
 
     // 2. Convert to Base64
     const base64Image = `data:image/jpeg;base64,${imageBuffer.toString('base64')}`;
